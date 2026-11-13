@@ -11,7 +11,7 @@ export const tokenTest = (url: string, method: "get" | "post" | "put" | "patch" 
             expect(response.body).toEqual({ message: "no token", success: false })
         })
 
-        it("user not authenticated", async () => {
+        it("invalid token or expired", async () => {
             const response = await request(app)[method](url)
                 .set("Cookie", [`token=invalid-token`])
 

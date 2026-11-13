@@ -7,7 +7,8 @@
     "@types/bun": "latest",
     "@types/supertest": "^7.2.1",
     "supertest": "^7.3.1",
-    "tsx": "^4.23.0"
+    "tsx": "^4.23.0",
+    "vitest": "^5.0.5"
   },
   "scripts": {
     "dev": "tsx index.ts",
