@@ -28,6 +28,9 @@ describe("Controller PUT /accept-request", () => {
         const req = {
             body: {
                 id: "1234567890"
+            },
+            user: {
+                id: "fake id"
             }
         } as Request
 
@@ -35,7 +38,7 @@ describe("Controller PUT /accept-request", () => {
 
         await controller.acceptRequest(req, res, next)
 
-        expect(service.acceptRequest).toHaveBeenCalledWith(req.body.id)
+        expect(service.acceptRequest).toHaveBeenCalledWith(req.body.id, req.user.id)
         expect(res.status).toHaveBeenCalledWith(200)
         expect(res.json).toHaveBeenCalledWith({message:"request accepted", success:true})
         expect(next).not.toHaveBeenCalled()
@@ -43,7 +46,8 @@ describe("Controller PUT /accept-request", () => {
 
     it("id is required", async () => {
         const req = {
-            body: {}
+            body: {},
+            user: { id: "fake id" }
         } as Request
 
         vi.mocked(service.acceptRequest)
@@ -56,18 +60,35 @@ describe("Controller PUT /accept-request", () => {
         expect(res.status).not.toHaveBeenCalled()
     })
 
-    it("service error", async () => {
+    it("should call next funtion due to request id is empty", async () => {
+        const req = {
+            body: { id: undefined },
+            user: { id: "fake id" }
+        } as Request
+
+        vi.mocked(service.acceptRequest)
+
+        await controller.acceptRequest(req, res, next)
+
+        expect(next).toHaveBeenCalled()
+        expect(service.acceptRequest).not.toHaveBeenCalled()
+        expect(res.json).not.toHaveBeenCalled()
+        expect(res.status).not.toHaveBeenCalled()
+    })
+
+    it("should call next function due to service error", async () => {
         const req = {
             body: {
                 id: "1234567890"
-            }
+            },
+            user: { id: "fake id"}
         } as Request
 
         const error = new Error()
         vi.mocked(service.acceptRequest).mockRejectedValue(error)
         await controller.acceptRequest(req, res, next)
 
-        expect(service.acceptRequest).toHaveBeenCalled()
+        expect(service.acceptRequest).toHaveBeenCalledWith(req.body.id, req.user.id)
         expect(next).toHaveBeenCalled()
         expect(res.json).not.toHaveBeenCalled()
         expect(res.status).not.toHaveBeenCalled()

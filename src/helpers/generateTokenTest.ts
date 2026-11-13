@@ -1,6 +1,6 @@
 import { generarToken } from "./generateToken"
 
-export const generateTokenTest = () => {
-    const token = generarToken({ id: "mocked id", name: "mocked name "})
+export const generateTokenTest = (userId:string) => {
+    const token = generarToken({ id: userId, name: "fake name"})
     return [`token=${token}`]
 }
