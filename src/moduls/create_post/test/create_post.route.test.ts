@@ -3,12 +3,15 @@ import request from 'supertest'
 import { app } from '../../../app'
 import { generateTokenTest } from '../../../helpers/generateTokenTest'
 import { tokenTest } from '../../../helpers/tokenTest'
+import { ObjectId } from 'mongodb'
 
 describe("Route POST /create-post", () => {
+    const userId = new ObjectId().toString()
+    
     it("post created", async () => {
         const response = await request(app)
             .post("/create-post")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(userId))
             .send({ content: "mocked content"})
 
         expect(response.status).toBe(201)
@@ -18,7 +21,7 @@ describe("Route POST /create-post", () => {
     it("content is required", async () => {
         const response = await request(app)
             .post("/create-post")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(userId))
 
         expect(response.status).toBe(400)
         expect(response.body).toEqual({ message: "error en los campos", success:false })

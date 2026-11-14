@@ -14,7 +14,8 @@ export class FindUsersController {
         }
 
         try {
-            const result = await this.service.findUsers(data.data.name, userId)
+            const { name } = data.data
+            const result = await this.service.findUsers(name, userId)
             return res.status(200).json({message:"got users by name", success:true, result})
         } catch (error) {
             return next(error)

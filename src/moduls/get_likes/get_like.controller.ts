@@ -1,5 +1,6 @@
 import type { NextFunction, Response, Request } from "express";
 import type { GetLikesService } from "./get_like.service";
+import { ObjectId } from "mongodb";
 
 export class GetLikesController {
   constructor(private service: GetLikesService) {}
@@ -7,7 +8,7 @@ export class GetLikesController {
     const userId = req.user.id;
     const { postId } = req.params;
 
-    if (!postId || typeof postId !== "string") {
+    if (!postId || typeof postId !== "string" || !ObjectId.isValid(postId)) {
       return res.status(400).json({message:"error with postId", success:false})
     }
 

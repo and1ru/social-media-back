@@ -3,12 +3,13 @@ import { tokenTest } from '../../../helpers/tokenTest'
 import request from 'supertest'
 import { app } from '../../../app'
 import { generateTokenTest } from '../../../helpers/generateTokenTest'
+import { ObjectId } from 'mongodb'
 
 describe("Route GET /me", () => {
     it("", async () => {
         const response = await request(app)
             .get("/me")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(new ObjectId().toString()))
 
         expect(response.status).toBe(200)
         const result = {

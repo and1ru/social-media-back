@@ -35,7 +35,7 @@ describe("Controller GET /find-users", () => {
             }
         } as unknown as Request
 
-        const result = [{ id: new ObjectId(), name: "mocked name", relation: "mocked relation" }]
+        const result = [{ id: new ObjectId().toString(), name: "mocked name", relation: "mocked relation" }]
 
         vi.mocked(service.findUsers).mockResolvedValue(result)
 

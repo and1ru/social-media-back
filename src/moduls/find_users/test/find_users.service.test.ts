@@ -1,19 +1,20 @@
 import { ObjectId } from "mongodb";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { findRequest } from "../../shared/repositories/findRequest/findRequest.repository.ts";
-import { findUserById } from "../../shared/repositories/findUser/findUser.repository.ts";
-import { findUsers } from "./find_users.repository.ts";
-import { FindUsersService } from "./find_users.service.ts";
+import { FindUsersService } from "../find_users.service";
+import { findUserById } from "../../../shared/repositories/findUser/findUser.repository";
+import { findUsers } from "../find_users.repository";
+import { findRequest } from "../../../shared/repositories/findRequest/findRequest.repository";
 
-vi.mock("../../shared/repositories/findRequest/findRequest.repository.ts", () => ({
+
+vi.mock("../../../shared/repositories/findRequest/findRequest.repository", () => ({
     findRequest: vi.fn(),
 }));
 
-vi.mock("../../shared/repositories/findUser/findUser.repository.ts", () => ({
+vi.mock("../../../shared/repositories/findUser/findUser.repository", () => ({
     findUserById: vi.fn(),
 }));
 
-vi.mock("./find_users.repository.ts", () => ({
+vi.mock("../find_users.repository", () => ({
     findUsers: vi.fn(),
 }));
 

@@ -11,7 +11,8 @@ export function generarToken({id, name}:Payload) {
         {
             name,
             id
-        }, envs.jwt_secret
+        }, envs.jwt_secret,
+        { expiresIn: "1d" }
     )
 
     return token

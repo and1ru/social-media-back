@@ -15,6 +15,10 @@ export class DeletePostService {
       throw new CustomError("you can't delete this post", 400);
     }
 
-    await deletePostRepository(postId);
+    const postDeleted = await deletePostRepository(postId);
+    if(!postDeleted){
+      throw new CustomError("could not delete post", 409)
+    }
+
   };
 }

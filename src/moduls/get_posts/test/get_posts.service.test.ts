@@ -15,7 +15,7 @@ describe("Service GET /get-posts", () => {
     it("got posts", async () => {
         vi.mocked(getPosts).mockResolvedValue([{_id: new ObjectId()}])
 
-        await service.getPost()
+        await service.getPost(10)
 
         expect(getPosts).toHaveBeenCalled()
     })

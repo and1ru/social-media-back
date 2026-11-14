@@ -41,7 +41,9 @@ describe("Route DELETE /post/:postId", () => {
     })
 
     it("user cannot delete post", async () => {
-        const response = await Request(app).delete(`/post/${post.insertedId.toString()}`).set("Cookie", generateTokenTest())
+        const response = await Request(app)
+                .delete(`/post/${post.insertedId.toString()}`)
+                .set("Cookie", generateTokenTest(userId))
 
         expect(response.status).toBe(400)
         expect(response.body).toEqual({ message: "you can't delete this post", success:false })

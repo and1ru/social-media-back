@@ -1,53 +1,62 @@
 import { CustomError } from "../../helpers/customError.ts";
-import { findRequest } from "../../shared/repositories/findRequest/findRequest.repository.ts";
 import { findUserById } from "../../shared/repositories/findUser/findUser.repository.ts";
-import { findUsers } from "./find_users.repository.ts";
+import { findRequestsBetweenUsers, findUsers } from "./find_users.repository.ts";
 
 export class FindUsersService {
-  findUsers = async (name: string, userId: string) => {
-    const me = await findUserById(userId);
-    if (!me) {
-      throw new CustomError("user not found", 404);
-    }
+    findUsers = async (name: string, userId: string) => {
+        const me = await findUserById(userId);
 
-    // busca usuarios con el name y excluyendose para no aparecer el mismo
-    const users = await findUsers(name, userId);
-    const result = [];
-
-    for (const user of users) {
-      let relation = "none";
-      // verifica si el usuario que hace la peticion tiene como amigo a el usuario que aparece como respuest
-      const isFriend = me.friends.some(
-        (friendId) => friendId.toString() === user._id.toString(),
-      );
-      // si el usuario aparece dentro del array de amigos entonces el status es friends
-      if (isFriend) {
-        relation = "friend";
-      } else {
-        // verifica si yo envie la solicitud
-        const requestSend = await findRequest(
-          me._id.toString(),
-          user._id.toString(),
-        );
-        // si yo fui quien envio la solicitud y no ha sido aceptada ni rechazada entonces la situacion es pendding
-        if (requestSend) {
-          relation = "pendding_sent";
-        } else {
-          // verifica si me envio la solicitud de amistad
-          const requestResived = await findRequest(
-            user._id.toString(),
-            me._id.toString(),
-          );
-          // si fui yo a quien le envio la solicitud
-          if (requestResived) {
-            relation = "pendding_received";
-          }
+        if (!me) {
+            throw new CustomError("user not found", 404);
         }
-      }
-      // inserta el usuario y el estado
-      result.push({ id: user._id.toString(), name: user.name, relation });
-    }
 
-    return result;
-  };
+        const users = await findUsers(name, userId);
+
+        const currentUserId = me._id.toString();
+
+        // Obtener todas las solicitudes en una sola consulta
+        const requests = await findRequestsBetweenUsers(
+            currentUserId,
+            users.map(user => user._id.toString())
+        );
+
+        // Preparar las relaciones para consultarlas en memoria
+        const friends = new Set(
+            me.friends.map(friend => friend.toString())
+        );
+
+        const sentRequests = new Set<string>();
+        const receivedRequests = new Set<string>();
+
+        for (const request of requests) {
+            if (request.sender === currentUserId) {
+                sentRequests.add(request.receiver);
+            }
+
+            if (request.receiver === currentUserId) {
+                receivedRequests.add(request.sender);
+            }
+        }
+
+        // Construir la respuesta
+        return users.map(user => {
+            const id = user._id.toString();
+
+            let relation = "none";
+
+            if (friends.has(id)) {
+                relation = "friend";
+            } else if (sentRequests.has(id)) {
+                relation = "pendding_sent";
+            } else if (receivedRequests.has(id)) {
+                relation = "pendding_received";
+            }
+
+            return {
+                id,
+                name: user.name,
+                relation
+            };
+        });
+    };
 }

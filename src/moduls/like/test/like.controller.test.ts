@@ -21,7 +21,7 @@ describe("Controller POST /like/:postId", () => {
         res = {
             status: vi.fn().mockReturnThis(),
             json: vi.fn()
-        } as Response
+        } as unknown as Response
 
         next = vi.fn()
     })
@@ -32,7 +32,7 @@ describe("Controller POST /like/:postId", () => {
             user:{
                 id: postId.toString()
             }
-        } as Request
+        } as unknown as Request
 
         vi.mocked(service.likes).mockResolvedValue({ liked:false, likes:10})
 

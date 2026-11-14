@@ -9,9 +9,10 @@ import { myDb } from '../../../helpers/pool'
 
 describe("Route POST /comment", () => {
     let post:InsertOneResult<Document>
+    const userId = new ObjectId().toString()
 
     beforeAll(async () => {
-        post = await createPost({ content: "mocked", fecha:"mocked data", name: "mocked name", userId:""})
+        post = await createPost({ content: "mocked", fecha:"mocked data", name: "mocked name", userId})
     })
 
     afterAll(async () => {
@@ -21,7 +22,7 @@ describe("Route POST /comment", () => {
     it("post commented", async () => {
         const response = await request(app)
             .post("/comment")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(userId))
             .send({ comment:"mocked comment", postId:post.insertedId })
 
         expect(response.status).toBe(201)
@@ -31,7 +32,7 @@ describe("Route POST /comment", () => {
     it("postId is required", async () => {
         const response = await request(app)
             .post("/comment")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(userId))
             .send({ comment:"mock comment"})
 
         expect(response.status).toBe(400)
@@ -41,7 +42,7 @@ describe("Route POST /comment", () => {
     it("comment is required", async () => {
         const response = await request(app)
             .post("/comment")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(userId))
             .send({postId:"mock postId"})
 
         expect(response.status).toBe(400)
@@ -51,7 +52,7 @@ describe("Route POST /comment", () => {
     it("did not found post", async () => {
         const response = await request(app)
             .post("/comment")
-            .set("Cookie", generateTokenTest())
+            .set("Cookie", generateTokenTest(userId))
             .send({ comment: "mocked comment", postId: new ObjectId()})
 
         expect(response.status).toBe(404)

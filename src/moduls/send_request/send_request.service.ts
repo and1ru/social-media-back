@@ -5,44 +5,50 @@ import { sendRequest } from "./send_request.repository.ts";
 
 export class SendRequestService {
   sendRequest = async (receiver: string, sender: string, userName: string) => {
-    // verificar que no se envie la solicitud asi mismo
+
     if (receiver === sender) {
-      throw new CustomError(
-        "you cannot send a friend request to yourself",
-        400,
-      );
+      throw new CustomError("you cannot send a friend request to yourself", 400);
     }
 
-    // verificar si son amigos
-    // 1. obtiene el usuario
-    const user = await findUserById(sender);
+    // verificar que exista el remitente
+    const senderUser = await findUserById(sender);
 
-    // 2. si no existe el usuario lo retorna
-    if (!user) {
-      throw new CustomError("user no found", 404);
+    if (!senderUser) {
+      throw new CustomError("user not found", 404);
     }
 
-    // 3. obtiene los amigos del usuario
-    const friends = user.friends;
+    // verificar que exista el receptor
+    const receiverUser = await findUserById(receiver);
 
-    // 4. busca si en el array de amigos existe un amigo con el mismo id que al que le estoy enviando la solicitud
-    // some retorna true / false
-    const filtrar = friends.some((friend: any) => {
-      return friend.toString() === receiver;
-    });
+    if (!receiverUser) {
+      throw new CustomError("receiver not found", 404);
+    }
 
-    // si encontro el usuario decir que ya son amigos
-    if (filtrar) {
+    // verificar si ya son amigos
+    const senderIsFriend = senderUser.friends.some(
+      (friend) => friend.toString() === receiver
+    );
+
+    const receiverIsFriend = receiverUser.friends.some(
+      (friend) => friend.toString() === sender
+    );
+
+    if (senderIsFriend || receiverIsFriend) {
       throw new CustomError("both are friends", 400);
     }
 
-    // verificar si la solicitud ya fue enviada
-    // 1. obtiene la request
-    const verifyRequest = await findRequest(receiver, sender);
+    // verificar si ya existe una solicitud sender -> receiver
+    const existingRequest = await findRequest(sender, receiver);
 
-    // 2. si hay algo retornar un error
-    if (verifyRequest) {
+    if (existingRequest) {
       throw new CustomError("request already had been sent", 400);
+    }
+
+    // verificar si ya existe una solicitud receiver -> sender
+    const inverseRequest = await findRequest(receiver, sender);
+
+    if (inverseRequest) {
+      throw new CustomError("this user already sent you a friend request", 400);
     }
 
     const newRequest = {
