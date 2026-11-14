@@ -2,18 +2,19 @@ import { createServer } from "http"
 import { Server } from "socket.io"
 import { app } from "./src/app"
 import { socketRoutes } from "./src/socket.routes"
+import { envs } from "./src/helpers/envs"
 
 const httpServer = createServer(app)
 
 const io = new Server(httpServer, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: envs.frontend_url,
         credentials: true
     }
 })
 
 socketRoutes(io)
 
-httpServer.listen(3000, () => {
-    console.log("Servidor escuchando en el puerto 3000")
+httpServer.listen(envs.port, () => {
+    console.log(`Servidor escuchando en el puerto ${envs.port}`)
 })

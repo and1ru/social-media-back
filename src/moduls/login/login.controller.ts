@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { loginSchema } from "./login.schema.ts";
 import { LoginService } from "./login.service.ts";
+import { envs } from "../../helpers/envs.ts";
 
 export class LoginController {
   constructor(private service:LoginService){}
@@ -16,13 +17,14 @@ export class LoginController {
       res.cookie("token", token, {
           maxAge: 1000 * 60 * 60,
           httpOnly: true,
-          secure: false
+          secure: false,
+          sameSite: envs.cookie_same_site as "lax" | "none"
         }
       )
 
       return res.status(200).json({message:"login", success:true});
     } catch (error) {
-      next(error)
+      return next(error)
     }
   };
 }
