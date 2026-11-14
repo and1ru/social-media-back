@@ -20,3 +20,4 @@ httpServer.listen(envs.port, () => {
 })
 
 // test de find users (service y route)
+// test de logOut

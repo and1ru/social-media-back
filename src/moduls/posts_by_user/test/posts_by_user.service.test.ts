@@ -15,7 +15,7 @@ describe("Service POST /post-user/:userId", () => {
         service = new PostsByUserService()
     })
 
-    it("got posts by userId", async () => {
+    it("should return posts by userId", async () => {
         vi.mocked(findUserById).mockResolvedValue({_id: userId, email:"", friends:[], name: "", password:""})
         vi.mocked(postByUserRepository).mockResolvedValue([{_id: new ObjectId()}])
 
@@ -25,11 +25,14 @@ describe("Service POST /post-user/:userId", () => {
         expect(postByUserRepository).toHaveBeenCalledWith(userId.toString())
     })
 
-    it("did not find user", async () => {
+    it("should throw 404 due to did not find user", async () => {
         vi.mocked(findUserById).mockResolvedValue(null)
         await expect(service.postByUser(userId.toString())).rejects.toThrow("no user")
 
         expect(findUserById).toHaveBeenCalledWith(userId.toString())
         expect(postByUserRepository).not.toHaveBeenCalled()
     })
+
+    it("should throw 500 due to findUserById went wrong", () => {})
+    it("should throw 500 due to postByUserRepository went wrong", () => {})
 })

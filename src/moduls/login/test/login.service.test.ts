@@ -15,7 +15,7 @@ describe("service POST /login", () => {
         service = new LoginService()
     })
 
-    it("token generated", async () => {
+    it("should generate token", async () => {
         vi.mocked(findUserByEmail).mockResolvedValue({
             _id: new ObjectId(),
             email: "andres@gmail.com",
@@ -32,13 +32,13 @@ describe("service POST /login", () => {
         expect(result).toBe("token")
     })
 
-    it("not found user error", async () => {
+    it("should throw 404 due to did not find user", async () => {
         vi.mocked(findUserByEmail).mockResolvedValue(null)
 
         await expect(service.login("samuel@gmail.com", "1234567890")).rejects.toThrow("no user")
     })
 
-    it("passwords not match", async () => {
+    it("should throw an error due to passwords not match", async () => {
         vi.mocked(findUserByEmail).mockResolvedValue({
             _id: new ObjectId(),
             email: "andres@gmail.com",
@@ -51,4 +51,7 @@ describe("service POST /login", () => {
 
         await expect(service.login("andres@gmail.com", "1234567899")).rejects.toThrow("passwords did not match")
     })
+
+    it("should throw 500 due to findUserByEmail went wrong", () => {})
+    it("should throw 500 due to compareHash went wrong", () => {})
 })

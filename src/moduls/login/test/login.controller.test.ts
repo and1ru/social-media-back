@@ -25,7 +25,7 @@ describe("controller POST /login", () => {
         controller = new LoginController(service)
     })
 
-    it("success login", async () => {
+    it("should return 200", async () => {
         const req = {
             body: {
                 email: "andres@gmail.com",
@@ -48,7 +48,11 @@ describe("controller POST /login", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("not enough character in password", async () => {
+    it("should call next function due to email is required", () => {})
+    it("should call next function due to email is not an email", () => {})
+
+    it("should call next function due to password is required", () => {})
+    it("should call next function due to password must be at least 8 length", async () => {
         const req = {
             body: {
                 email: "andres@gmail.com",
@@ -80,7 +84,7 @@ describe("controller POST /login", () => {
         expect(next).toHaveBeenCalled()
     })
 
-    it("service throws an error", async () => {
+    it("should call next function due to service throws an error", async () => {
         const req = {
             body: {
                 email: "andres@gmail.com",

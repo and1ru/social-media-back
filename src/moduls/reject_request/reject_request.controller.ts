@@ -1,6 +1,8 @@
 import type { Response, Request, NextFunction } from "express";
 import { rejectRequestSchema } from "./reject_request.schema.ts";
 import { RejectRequestService } from "./reject_request.service.ts";
+import { ObjectId } from "mongodb";
+import { CustomError } from "../../helpers/customError.ts";
 
 export class RejectRequestController {
     constructor(private service: RejectRequestService){}
@@ -13,7 +15,12 @@ export class RejectRequestController {
         }
 
         try {
-            await this.service.rejectRequest(data.data.id, userId)
+            const { id:requestId } = data.data
+            if(!ObjectId.isValid(requestId)){
+                return next(new CustomError("request id is not valid", 400))
+            }
+            
+            await this.service.rejectRequest(requestId, userId)
             return res.status(200).json({message:"request rejected", success:true})
         } catch (error) {
             return next(error)

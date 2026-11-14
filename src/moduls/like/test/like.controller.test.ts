@@ -26,7 +26,7 @@ describe("Controller POST /like/:postId", () => {
         next = vi.fn()
     })
 
-    it("got likes", async () => {
+    it("should return 200", async () => {
         const req = {
             params: { postId },
             user:{
@@ -44,7 +44,7 @@ describe("Controller POST /like/:postId", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("postId is required", async () => {
+    it("should call next function due to postId is required", async () => {
         const req = {
             params: {},
             user:{
@@ -59,4 +59,9 @@ describe("Controller POST /like/:postId", () => {
         expect(service.likes).not.toHaveBeenCalled()
         expect(next).not.toHaveBeenCalled()
     })
+
+    it("should call next function due to postId is undefined", async () => {})
+    it("should call next function due to postId is not a string", async () => {})
+    it("should call next function due to postId is not valid", async () => {})
+
 })

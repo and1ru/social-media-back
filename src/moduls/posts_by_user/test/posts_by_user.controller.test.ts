@@ -4,7 +4,7 @@ import { PostsByUserService } from "../posts_by_user.service";
 import type { NextFunction, Response, Request } from "express";
 import { ObjectId } from "mongodb";
 
-describe("Controller POST /post-user/:userId", () => {
+describe("Controller GET /post-user/:userId", () => {
     let service: PostsByUserService
     let controller: PostsByUserController
     let res: Response
@@ -24,7 +24,7 @@ describe("Controller POST /post-user/:userId", () => {
         next = vi.fn()
     })
 
-    it("got posts by userId", async () => {
+    it("should return 200", async () => {
         const req = {
             params: { userId }
         } as unknown as Request
@@ -41,7 +41,7 @@ describe("Controller POST /post-user/:userId", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("userId is required", async () => {
+    it("should call next function due to userId is required", async () => {
         const req = {
             params: {}
         } as Request
@@ -54,7 +54,9 @@ describe("Controller POST /post-user/:userId", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("service error", async () => {
+    it("should call next function due to userId is not valid", async () => {})
+
+    it("should call next function due to service throws an error", async () => {
         const req = {
             params: { userId }
         } as unknown as Request

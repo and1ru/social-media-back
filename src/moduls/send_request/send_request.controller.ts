@@ -9,8 +9,7 @@ export class SendRequestController {
 
     sendRequest = async (req:Request, res:Response, next:NextFunction) => {
         const data = sendRequestSchema.safeParse(req.body)
-        const userId = req.user.id
-        const userName = req.user.name
+        const { id:userId, name } = req.user
 
         if(!data.success){
             return next(data.error)
@@ -22,7 +21,7 @@ export class SendRequestController {
                 throw new CustomError("post id is not valid", 400)
             }
 
-            await this.service.sendRequest(receiver, userId, userName)
+            await this.service.sendRequest(receiver, userId, name)
             return res.status(201).json({ message:"friend request sended", success:true })
         } catch (error) {
             return next(error)

@@ -14,7 +14,7 @@ export class RejectRequestService {
     const verifyUser = verifyRequest.receiver === userId
 
     if(!verifyUser){
-      throw new CustomError("you can not reject this request", 400)
+      throw new CustomError("you can not reject this request", 403)
     }
 
     // rechazar y eliminar la peticion

@@ -14,7 +14,7 @@ describe("Route POST /login", () => {
         await myDb.collection("users").deleteOne({ email: "andres@gmail.com" })
     })
 
-    it("login", async () => {
+    it("should return 200", async () => {
         const response = await request(app)
             .post("/login")
             .send({ email: "andres@gmail.com", password: "123456789" })
@@ -23,7 +23,9 @@ describe("Route POST /login", () => {
         expect(response.body).toEqual({ message: "login", success: true })
     })
 
-    it("email is not valid", async () => {
+    it("should return 400 due to email is required", () => {})
+
+    it("should return 400 due to email is not valid", async () => {
         const response = await request(app)
             .post("/login")
             .send({ email: "andres", password: "123456789" })
@@ -32,7 +34,9 @@ describe("Route POST /login", () => {
         expect(response.body).toEqual({ message: "error en los campos", success: false })
     })
 
-    it("password no vaild", async () => {
+    it("should return 400 due to password is required", () => {})
+
+    it("should return 400 due to password must be at least 8 length", async () => {
         const response = await request(app)
             .post("/login")
             .send({ email: "andres@gmail.com", password: "123" })
@@ -41,7 +45,7 @@ describe("Route POST /login", () => {
         expect(response.body).toEqual({ message: "error en los campos", success: false })
     })
 
-    it("passwords not match", async () => {
+    it("should throw an error due to passwords not match", async () => {
         const response = await request(app)
             .post("/login")
             .send({ email: "andres@gmail.com", password: "1234567890" })
@@ -50,7 +54,7 @@ describe("Route POST /login", () => {
         expect(response.body).toEqual({ message: "passwords did not match", success: false })
     })
 
-    it("no found user with the email", async () => {
+    it("should return 404 due to did not find user", async () => {
         const response = await request(app)
             .post("/login")
             .send({ email: "felipe@gmail.com", password: "123456789" })
@@ -59,7 +63,7 @@ describe("Route POST /login", () => {
         expect(response.body).toEqual({ message: "no user", success: false })
     })
 
-    it("too many requests", async () => {
+    it("should return 429 due to too many requests", async () => {
         const response = await request(app)
             .post("/login")
             .send({ email: "felipe@gmail.com", password: "123456789" })

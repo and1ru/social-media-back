@@ -16,7 +16,7 @@ describe("Controller PUT /reject-request", () => {
         service = new RejectRequestService()
     })
 
-    it("request rejected", async () => {
+    it("should reject request successfully", async () => {
         vi.mocked(findRequestById).mockResolvedValue({ _id: requestId, createdAt: "", receiver:userId, sender:"", status: "", userName: "" })
         vi.mocked(rejectRequest)
 
@@ -26,7 +26,7 @@ describe("Controller PUT /reject-request", () => {
         expect(rejectRequest).toHaveBeenCalledWith(requestId.toString())
     })
 
-    it("did not find request", async () => {
+    it("should throw 404 due to did not find request", async () => {
         vi.mocked(findRequestById).mockResolvedValue(null)
 
         await expect(service.rejectRequest(requestId.toString(), userId)).rejects.toThrow("no request")
@@ -43,4 +43,7 @@ describe("Controller PUT /reject-request", () => {
         expect(findRequestById).toHaveBeenCalledWith(requestId.toString())
         expect(rejectRequest).not.toHaveBeenCalled()
     })
+
+    it("should throw 500 due to findRequestById went wrong", () => {})
+    it("should throw 500 due to rejectRequest went wrong", () => {})
 })

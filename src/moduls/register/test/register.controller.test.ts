@@ -24,7 +24,7 @@ describe("Controller POST /register", () => {
         controller = new RegisterController(service)
     })
 
-    it("user registed", async () => {
+    it("should return 201", async () => {
         const req = {
             body: {
                 name: "andres",
@@ -45,7 +45,7 @@ describe("Controller POST /register", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("name is required", async () => {
+    it("should call next function due to name is required", async () => {
         const req = {
             body: {
                 email: "andres@gmail.com",
@@ -61,7 +61,7 @@ describe("Controller POST /register", () => {
         expect(next).toHaveBeenCalled()
     })
 
-    it("email is required", async () => {
+    it("should call next function due to email is required", async () => {
         const req = {
             body: {
                 name: "andres",
@@ -77,7 +77,7 @@ describe("Controller POST /register", () => {
         expect(next).toHaveBeenCalled()
     })
 
-    it("email is not valid", async () => {
+    it("should call next function due to email is not valid", async () => {
         const req = {
             body: {
                 name: "andres",
@@ -94,7 +94,7 @@ describe("Controller POST /register", () => {
         expect(next).toHaveBeenCalled()
     })
 
-    it("password is required", async () => {
+    it("should call next function due to password is required", async () => {
         const req = {
             body: {
                 name: "andres",
@@ -110,7 +110,7 @@ describe("Controller POST /register", () => {
         expect(next).toHaveBeenCalled()
     })
 
-    it("password must be at least 8 length", async () => {
+    it("should call next function due to password must be at least 8 length", async () => {
         const req = {
             body: {
                 name: "andres",
@@ -126,6 +126,13 @@ describe("Controller POST /register", () => {
         expect(res.json).not.toHaveBeenCalled()
         expect(next).toHaveBeenCalled()
     })
+
+    it("should call next function due to confirm password is required", async () => {})
+
+
+    it("should call next function due to confirm password must be at least 8 length", async () => {})
+
+    it("should call next function due to password and confirm password are not the same", () => {})
 
     it("service error", async () => {
         const req = {

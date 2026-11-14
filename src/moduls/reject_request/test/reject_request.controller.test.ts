@@ -30,7 +30,7 @@ describe("Controller PUT /reject-request", () => {
         next = vi.fn()
     })
 
-    it("request rejected", async () => {
+    it("should return 200", async () => {
         const req = {
             body: {
                 id: requestId.toString()
@@ -49,7 +49,7 @@ describe("Controller PUT /reject-request", () => {
 
     })
 
-    it("requestId is required", async () => {
+    it("should call next function due to requestId is required", async () => {
         const req = {
             body: {},
             user: {
@@ -64,6 +64,8 @@ describe("Controller PUT /reject-request", () => {
         expect(res.json).not.toHaveBeenCalled()
         expect(next).toHaveBeenCalled()
     })
+
+    it("should call next function due to requestId is not valid", async () => {})
 
     it("service error", async () => {
         const req = {

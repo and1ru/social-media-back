@@ -21,7 +21,7 @@ describe("Service POST /like/:postId", () => {
         service = new LikesService()
     })
 
-    it("liked", async () => {
+    it("should return post is liked", async () => {
         vi.mocked(findPost).mockResolvedValue({_id:new ObjectId(postId)})
         vi.mocked(findLikeRepository).mockResolvedValue(null)
         vi.mocked(likeRepository)
@@ -36,7 +36,7 @@ describe("Service POST /like/:postId", () => {
         expect(deleteLikeRepository).not.toHaveBeenCalled()
     })
 
-    it("disliked", async () => {
+    it("should return post is disliked", async () => {
         vi.mocked(findPost).mockResolvedValue({_id:new ObjectId(postId)})
         vi.mocked(findLikeRepository).mockResolvedValue({_id:likeId})
         vi.mocked(deleteLikeRepository)
@@ -51,7 +51,7 @@ describe("Service POST /like/:postId", () => {
         expect(likeRepository).not.toHaveBeenCalledWith()
     })
 
-    it("did not find post", async () => {
+    it("should throw 404 due to did not find post", async () => {
         vi.mocked(findPost).mockResolvedValue(null)
 
         await expect(service.likes(postId, userId)).rejects.toThrow("no post")
@@ -62,4 +62,11 @@ describe("Service POST /like/:postId", () => {
         expect(countLikesPosts).not.toHaveBeenCalled()
         expect(likeRepository).not.toHaveBeenCalled()
     })
+
+    it("should throw 500 due to findPost went wrong", () => {})
+    it("should throw 500 due to findLikeRepository went wrong", () => {})
+    it("should throw 500 due to deleteLikeRepository went wrong", () => {})
+    it("should throw 500 due to countLikesPosts went wrong", () => {})
+    it("should throw 500 due to likeRepository went wrong", () => {})
+
 })

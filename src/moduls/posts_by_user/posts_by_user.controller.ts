@@ -1,13 +1,14 @@
 import type { NextFunction, Request, Response } from "express";
 import type { PostsByUserService } from "./posts_by_user.service";
+import { ObjectId } from "mongodb";
+import { CustomError } from "../../helpers/customError";
 
 export class PostsByUserController {
     constructor(private service: PostsByUserService) { }
     postByUser = async (req: Request, res: Response, next: NextFunction) => {
         const { userId } = req.params
-        if (!userId || typeof userId !== "string") {
-            // agregar un mensaje
-            return res.status(400).json({ message: "error with userId", success: false })
+        if (!userId || typeof userId !== "string" || !ObjectId.isValid(userId)) {
+            return next(new CustomError("error with userId", 400))
         }
 
         try {

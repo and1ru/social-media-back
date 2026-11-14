@@ -9,15 +9,12 @@ describe("Controller POST /send-request", () => {
     let res: Response
     let next: NextFunction
 
-    it("request sent", async () => {
+    it("should return 201", async () => {})
 
-    })
+    it("should call next function due to receiver is required", async () => {})
 
-    it("receiver is required", async () => {
+    it("should call next function due to receiver is not valid", async () => {})
 
-    })
 
-    it("service error", async () => {
-
-    })
+    it("should call next function due to service throws an error", async () => {})
 })

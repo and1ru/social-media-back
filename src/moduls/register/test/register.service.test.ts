@@ -17,7 +17,7 @@ describe("Service POST /register", () => {
         service = new RegisterService()  
     })
 
-    it("user created", async () => {
+    it("should create user", async () => {
         vi.mocked(findUserByEmail).mockResolvedValue(null)
         
         await service.register({name, email, password})
@@ -26,10 +26,14 @@ describe("Service POST /register", () => {
         expect(registerRepository).toHaveBeenCalled()
     })
 
-    it("user already exist", async () => {
+    it("should throw 400 due to user already exist", async () => {
         vi.mocked(findUserByEmail).mockResolvedValue({_id: new ObjectId(), email, friends: [], name, password})
 
         await expect(service.register({name, email, password})).rejects.toThrow("email is used")
         expect(registerRepository).not.toHaveBeenCalled()
     })
+
+    it("should throw 500 due to findUserByEmail went wrong", () => {})
+    it("should throw 500 due to hashPassword went wrong", () => {})
+    it("should throw 500 due to registerRepository went wrong", () => {})
 })
