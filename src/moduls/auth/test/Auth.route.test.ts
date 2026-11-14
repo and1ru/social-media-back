@@ -6,7 +6,7 @@ import { generateTokenTest } from '../../../helpers/generateTokenTest'
 import { ObjectId } from 'mongodb'
 
 describe("Route GET /me", () => {
-    it("", async () => {
+    it("shoud return 200", async () => {
         const response = await request(app)
             .get("/me")
             .set("Cookie", generateTokenTest(new ObjectId().toString()))

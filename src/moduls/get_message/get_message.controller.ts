@@ -1,5 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import type { GetMessagesService } from "./get_message.service.ts";
+import { ObjectId } from "mongodb";
+import { CustomError } from "../../helpers/customError.ts";
 
 export class GetMessagesController {
     constructor(private service:GetMessagesService){}
@@ -8,8 +10,8 @@ export class GetMessagesController {
         const userId = req.user.id
         const { friendId } = req.params
 
-        if(!friendId || typeof friendId !== "string"){
-            return res.status(400).json({message:"error with friendId", success:false})
+        if(!friendId || typeof friendId !== "string" || ObjectId.isValid(friendId)){
+            return next(new CustomError("error with friendId",400)) 
         }
 
         try {

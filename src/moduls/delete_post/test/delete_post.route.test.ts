@@ -19,33 +19,41 @@ describe("Route DELETE /post/:postId", () => {
         await myDb.collection("posts").deleteOne({ _id: post.insertedId });
     })
 
-    it("post deleted", async () => {
+    it("should return 200", async () => {
         const response = await Request(app).delete(`/post/${post.insertedId.toString()}`).set("Cookie", `token=${generarToken({ name: "mocked name", id: userId })}`)
 
         expect(response.status).toBe(200)
         expect(response.body).toEqual({ message: "post deleted", success: true })
     })
 
-    it("postId is not valid", async () => {
+    it("should return 400 due to postId is required", () => {
+
+    })
+
+    it("should return 400 due to postId is undefined", () => {
+
+    })
+
+    it("should return 400 due to postId is not valid", async () => {
         const response = await Request(app).delete(`/post/invalid-postId}`).set("Cookie", `token=${generarToken({ name: "mocked name", id: userId })}`)
 
         expect(response.status).toBe(400)
         expect(response.body).toEqual({ message: "error with postId", success: false })
     })
 
-    it("post does not exist", async () => {
+    it("should return 404 due to post does not exist", async () => {
         const response = await Request(app).delete(`/post/${new ObjectId().toString()}`).set("Cookie", `token=${generarToken({ name: "mocked name", id: userId })}`)
 
         expect(response.status).toBe(404)
         expect(response.body).toEqual({ message:"no post", success:false })
     })
 
-    it("user cannot delete post", async () => {
+    it("should return 403 due to user cannot delete post", async () => {
         const response = await Request(app)
                 .delete(`/post/${post.insertedId.toString()}`)
                 .set("Cookie", generateTokenTest(userId))
 
-        expect(response.status).toBe(400)
+        expect(response.status).toBe(403)
         expect(response.body).toEqual({ message: "you can't delete this post", success:false })
     })
 

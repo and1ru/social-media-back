@@ -13,7 +13,7 @@ describe("Service GET /post/:postId", () => {
         service = new PostByIdService()
     })
  
-    it("got post by id", async () => {
+    it("should return post", async () => {
         vi.mocked(findPost).mockResolvedValue({_id: postId})
 
         await service.postById(postId.toString())
@@ -21,8 +21,10 @@ describe("Service GET /post/:postId", () => {
         expect(findPost).toHaveBeenCalledWith(postId.toString())
     })
 
-    it("did not find post", async () => {
+    it("should throw 404 due to did not find post", async () => {
         vi.mocked(findPost).mockResolvedValue(null)
         await expect(service.postById(postId.toString())).rejects.toThrow("no post")
     })
+
+    it("should throw 500 due to findPost went wrong", () => {})
 })

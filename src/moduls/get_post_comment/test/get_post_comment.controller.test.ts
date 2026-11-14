@@ -27,7 +27,7 @@ describe("Controller GET /comments/:postId", () => {
         controller = new GetPostCommentsController(service)
     })
 
-    it("got post comments", async () => {
+    it("should return 200", async () => {
         const req = {
             params: {postId: postId.toString()},
             user: {
@@ -51,7 +51,7 @@ describe("Controller GET /comments/:postId", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("postId is required", async () => {
+    it("should call next function due to postId is required", async () => {
         const req = {
             params: {},
             user: {
@@ -68,7 +68,11 @@ describe("Controller GET /comments/:postId", () => {
         expect(service.getPostComments).not.toHaveBeenCalled()
     })
 
-    it("service error", async () => {
+    it("shoul call next function due to postId is undefined", () => {})
+
+    it("shoul call next function due to postId is not valid", () => {})
+
+    it("should call next function due to service error", async () => {
         const req = {
             params: {postId:postId.toString()},
             user: {

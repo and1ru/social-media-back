@@ -5,7 +5,6 @@ import { findUserById } from "../../../shared/repositories/findUser/findUser.rep
 import { findUsers } from "../find_users.repository";
 import { findRequest } from "../../../shared/repositories/findRequest/findRequest.repository";
 
-
 vi.mock("../../../shared/repositories/findRequest/findRequest.repository", () => ({
     findRequest: vi.fn(),
 }));

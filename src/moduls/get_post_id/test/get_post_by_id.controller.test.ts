@@ -27,7 +27,7 @@ describe("Controller GET /post/:postId", () => {
         controller = new PostByIdController(service)
     })
 
-    it("got post by id", async () => {
+    it("should return 200", async () => {
         const req = {
             params: { postId: postId.toString() },
         } as unknown as Request
@@ -41,7 +41,7 @@ describe("Controller GET /post/:postId", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("postId is required", async () => {
+    it("should call next function due to postId is required", async () => {
         const req = {
             params: {},
         } as Request
@@ -52,6 +52,9 @@ describe("Controller GET /post/:postId", () => {
         expect(res.json).toHaveBeenCalledWith({message:"error with postId", success:false})
         expect(next).not.toHaveBeenCalled()
     })
+
+    it("should call next function due to postId is undefined", async () => {})
+    it("should call next function due to postId is not valid", async () => {})
 
     it("service error", async () => {
         const req = {

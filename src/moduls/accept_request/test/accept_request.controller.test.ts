@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Response, Request, NextFunction } from 'express'
 import { AcceptRequestController } from '../accept_request.controller'
 import { AcceptRequestService } from '../accept_request.service'
+import { ObjectId } from 'mongodb'
 
 describe("Controller PUT /accept-request", () => {
     let res: Response
@@ -24,7 +25,7 @@ describe("Controller PUT /accept-request", () => {
         controller = new AcceptRequestController(service)
     })
 
-    it("request accepted", async () => {
+    it("should return 200 request accepted", async () => {
         const req = {
             body: {
                 id: "1234567890"
@@ -44,7 +45,7 @@ describe("Controller PUT /accept-request", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("id is required", async () => {
+    it("should call next function due to request id is required", async () => {
         const req = {
             body: {},
             user: { id: "fake id" }
@@ -76,10 +77,27 @@ describe("Controller PUT /accept-request", () => {
         expect(res.status).not.toHaveBeenCalled()
     })
 
+    it("shoud call next function due to request id is not valid", async () => {
+        const req = {
+            body: { id: "123456789" },
+            user: { id: "fake id" }
+        } as Request
+
+        vi.mocked(service.acceptRequest)
+
+        await controller.acceptRequest(req, res, next)
+
+        expect(next).toHaveBeenCalled()
+
+        expect(res.json).not.toHaveBeenCalled()
+        expect(res.status).not.toHaveBeenCalled()
+        expect(service.acceptRequest).not.toHaveBeenCalled()
+    })
+
     it("should call next function due to service error", async () => {
         const req = {
             body: {
-                id: "1234567890"
+                id: new ObjectId().toString()
             },
             user: { id: "fake id"}
         } as Request

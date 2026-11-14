@@ -12,11 +12,15 @@ describe("Service GET /get-requests", () => {
         service = new GetRequestsService()
     })
 
-    it("got friend requests", async () => {
+    it("should return friend requests", async () => {
         vi.mocked(getRequestRepository).mockResolvedValue([{ _id: new ObjectId()}])
 
         await service.getRequest(userId.toString())
 
         expect(getRequestRepository).toHaveBeenCalledWith(userId.toString())
+    })
+
+    it("should throw 500 due to getRequestRepository went wrong", () => {
+        
     })
 })

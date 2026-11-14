@@ -5,29 +5,24 @@ import { ObjectId } from "mongodb";
 import { CustomError } from "../../helpers/customError";
 
 export class CommentPostController {
-    constructor(private service: CommentPostService) { }
+    constructor(private service: CommentPostService) {}
 
     commetPost = async (req: Request, res: Response, next: NextFunction) => {
         const data = commentPostSchema.safeParse(req.body)
-        const userId = req.user.id
-        const userName = req.user.name
+        const { id, name } = req.user
 
         if (!data.success) {
             return next(data.error)
         }
 
-
-
-
         try {
             const { comment, postId } = data.data
 
             if (!ObjectId.isValid(postId)) {
-                throw new CustomError("post id is not valid", 400)
+                return next(new CustomError("post id is not valid", 400))
             }
             
-            await this.service.commetPost(userId, comment, postId, userName)
-
+            await this.service.commetPost(id, comment, postId, name)
             return res.status(201).json({ message: "post commented", success: true })
         } catch (error) {
             return next(error)

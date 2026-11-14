@@ -25,8 +25,12 @@ describe("Controller GET /get-posts", () => {
         next = vi.fn()
     })
 
-    it("got posts", async () => {
-        const req = {} as Request
+    it("should return 200", async () => {
+        const req = {
+            body:{
+                countPost: 10
+            }
+        } as Request
 
         const result = [{_id: new ObjectId()}]
 
@@ -37,4 +41,10 @@ describe("Controller GET /get-posts", () => {
         expect(res.json).toHaveBeenCalledWith({message:"got posts", result, success:true})
         expect(next).not.toHaveBeenCalled()
     })
+
+    it("should return 400 due to coutPost is required", () => {})
+    it("should return 400 due to coutPost is undefined", () => {})
+    it("should return 400 due to coutPost must be a number", () => {})
+    it("should return 400 due to coutPost must be grather than 0", () => {})
+
 })

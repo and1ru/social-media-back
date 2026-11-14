@@ -3,7 +3,7 @@ import type { Response, Request } from 'express'
 import { AuthController } from '../Auth.controller'
 
 describe("Controller GET /me", () => {
-    it("success auth", () => {
+    it("should return 200", () => {
         const req = {
             user: {
                 id: "mocked id",

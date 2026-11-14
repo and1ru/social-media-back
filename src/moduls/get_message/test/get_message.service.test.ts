@@ -16,7 +16,7 @@ describe("Service GET /get-messages/:friendId", () => {
         service = new GetMessagesService()
     })
 
-    it("got messages", async () => {
+    it("should return messages", async () => {
         vi.mocked(findUserById).mockResolvedValue({_id: userId, email: "mock@gmail", friends:[friendId.toString()], name:"mocked", password:"123456789"})
 
         const chat = [userId.toString(), friendId.toString()].sort().join("-")
@@ -27,7 +27,7 @@ describe("Service GET /get-messages/:friendId", () => {
         expect(getMessagesRepository).toHaveBeenCalledWith(chat)
     })
 
-    it("did not find user", async () => {
+    it("should return 404 due to did not find user", async () => {
         vi.mocked(findUserById).mockResolvedValue(null)
 
         await expect(service.getMessage(userId.toString(), friendId.toString())).rejects.toThrow("no user")
@@ -35,7 +35,7 @@ describe("Service GET /get-messages/:friendId", () => {
         expect(getMessagesRepository).not.toHaveBeenCalled()
     })
 
-    it("are not friends", async () => {
+    it("should return 400 due to we are not friends", async () => {
         vi.mocked(findUserById).mockResolvedValue({_id: userId, email: "mock@gmail", friends:[new ObjectId().toString()], name:"mocked", password:"123456789"})
 
         await expect(service.getMessage(userId.toString(), friendId.toString())).rejects.toThrow("are not friends")

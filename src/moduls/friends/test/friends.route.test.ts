@@ -21,7 +21,7 @@ describe("Route GET /friends", () => {
         await myDb.collection("users").deleteOne({ _id:userId})
     })
 
-    it("found friends", async () => {
+    it("should return 200", async () => {
         const response = await Request(app).get("/friends").set("Cookie", `token=${generarToken({ id: userId.toString(), name: "mocked name"})}`)
 
         const result = [{id:friend1.toString(), name:"mocked name1"}, {id:friend2.toString(), name:"mocked name2"},]
@@ -30,7 +30,7 @@ describe("Route GET /friends", () => {
         expect(response.body).toEqual({message:"got friends", result, success:true})
     })
 
-    it("did not find user", async () => {
+    it("should return 404 due to did not find user", async () => {
         const response = await Request(app).get("/friends").set("Cookie", `token=${generarToken({ id: new ObjectId().toString(), name: "mocked name"})}`)
 
         expect(response.status).toBe(404)

@@ -22,4 +22,8 @@ describe("Service POST /create-post", () => {
         }
         expect(createPost).toHaveBeenCalledWith(post)
     })
+
+    it("should throw an error due to createPost went wrong", () => {
+        
+    })
 })

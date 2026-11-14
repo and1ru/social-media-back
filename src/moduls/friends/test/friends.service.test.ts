@@ -17,7 +17,7 @@ describe("Service GET /friends", () => {
         service = new FriendsService()
     })
     
-    it("got friends", async () => {
+    it("should got friends", async () => {
         vi.mocked(findUserById).mockResolvedValue({ _id:userId, email: "mock@gmail.com", name: "mock name", password: "mock password", friends:[friend1.toString(), friend2.toString()]})
 
         vi.mocked(findFriends).mockResolvedValue([{ _id:friend1, name:"mock name"}, { _id:friend2, name:"mock name"}])
@@ -28,12 +28,20 @@ describe("Service GET /friends", () => {
         expect(findFriends).toHaveBeenCalledWith([friend1.toString(), friend2.toString()])
     })
 
-    it("did not find user", async () => {
+    it("should throw 404 due to did not find user", async () => {
         vi.mocked(findUserById).mockResolvedValue(null)
 
         await expect(service.friends(userId.toString())).rejects.toThrow("no user")
 
         expect(findUserById).toHaveBeenCalledWith(userId.toString())
         expect(findFriends).not.toHaveBeenCalled()
+    })
+
+    it("shoud throw 500 due to findUserById went wrong", () => {
+
+    })
+
+    it("should throw 500 due to findFriends went wrong", () => {
+        
     })
 })

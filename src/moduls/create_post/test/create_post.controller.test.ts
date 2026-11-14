@@ -23,7 +23,7 @@ describe("Controller POST /create-post", () => {
         controller = new CreatePostController(service)
     })
 
-    it("post created", async () => {
+    it("should return 201 post created", async () => {
         const req = {
             body: {
                 content: "mocked content"
@@ -48,7 +48,7 @@ describe("Controller POST /create-post", () => {
         expect(res.json).toHaveBeenCalledWith({ message: "post created", success:true })
     })
 
-    it("content is required", async () => {
+    it("should call next function due to content is required", async () => {
         const req = {
             user:{
                 name: "mocked name",
@@ -63,4 +63,9 @@ describe("Controller POST /create-post", () => {
         expect(res.status).not.toHaveBeenCalled()
         expect(res.json).not.toHaveBeenCalled()
     })
+
+    it("should call next function due to content is undefined", () => {
+        
+    })
+
 })

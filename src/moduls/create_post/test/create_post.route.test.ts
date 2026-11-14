@@ -18,10 +18,20 @@ describe("Route POST /create-post", () => {
         expect(response.body).toEqual({ message: "post created", success:true })
     })
 
-    it("content is required", async () => {
+    it("should throw 400 due to content is required", async () => {
         const response = await request(app)
             .post("/create-post")
             .set("Cookie", generateTokenTest(userId))
+
+        expect(response.status).toBe(400)
+        expect(response.body).toEqual({ message: "error en los campos", success:false })
+    })
+
+    it("should throw 400 due to content is undefined", async () => {
+        const response = await request(app)
+            .post("/create-post")
+            .set("Cookie", generateTokenTest(userId))
+            .send({ content: undefined})
 
         expect(response.status).toBe(400)
         expect(response.body).toEqual({ message: "error en los campos", success:false })

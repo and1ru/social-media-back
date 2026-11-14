@@ -17,7 +17,7 @@ describe("Service DELETE /post/:postId", () => {
         service = new DeletePostService()
     })
 
-    it("post deleted", async () => {
+    it("should delete the post", async () => {
         vi.mocked(findPost).mockResolvedValue({ _id: new ObjectId(postId), userId})
 
         await service.deletePost(postId, userId)
@@ -26,7 +26,7 @@ describe("Service DELETE /post/:postId", () => {
         expect(deletePostRepository).toHaveBeenCalledWith(postId)
     })
 
-    it("did not find post", async () => {
+    it("should throw an error due to did not find post", async () => {
         vi.mocked(findPost).mockResolvedValue(null)
 
         await expect(service.deletePost(postId, userId)).rejects.toThrow("no post")        
@@ -34,11 +34,17 @@ describe("Service DELETE /post/:postId", () => {
         expect(deletePostRepository).not.toHaveBeenCalled()
     })
 
-    it("user did not create the post", async () => {
+    it("should throw an error due to user did not create the post", async () => {
         vi.mocked(findPost).mockResolvedValue({ _id: new ObjectId(postId), userId: new ObjectId()})
 
         await expect(service.deletePost(postId, userId)).rejects.toThrow("you can't delete this post")
         expect(findPost).toHaveBeenCalledWith(postId)
         expect(deletePostRepository).not.toHaveBeenCalled()
     })
+
+    it("should throw an error due to did not delete the post", () => {})
+
+    it("should throw an error due to findPost went wrong", () => {})
+
+    it("should throw an error due to deletePostRepository went wrong", () => {})
 })

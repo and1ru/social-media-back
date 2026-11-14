@@ -25,7 +25,7 @@ describe("Controller GET /get-requests", () => {
         next = vi.fn()
     })
 
-    it("got friends request", async () => {
+    it("should return 200", async () => {
         const req = {
             user: { id: new ObjectId().toString() }
         } as Request

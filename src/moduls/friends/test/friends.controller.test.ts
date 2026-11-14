@@ -25,7 +25,7 @@ describe("Controller GET /friends", () => {
         next = vi.fn()
     })
 
-    it("got friends", async () => {
+    it("should return 200", async () => {
         const req = {
             user: {
                 id: "mocked id"
@@ -43,7 +43,7 @@ describe("Controller GET /friends", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("service error", async () => {
+    it("should call next function due to service error", async () => {
         const req = {
             user: {
                 id: "mocked id"

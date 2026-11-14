@@ -24,7 +24,7 @@ describe("Controller GET /like/:postId", () => {
         next = vi.fn()
     })
 
-    it("got likes", async () => {
+    it("should return 200", async () => {
         const req = {
             params:{ postId: "mocked postId" },
             user: {
@@ -44,7 +44,7 @@ describe("Controller GET /like/:postId", () => {
         expect(service.likes).toHaveBeenCalledWith(req.params.postId, req.user.id)
     })
 
-    it("postId is required", async () => {
+    it("should return 400 due to postId is required", async () => {
         const req = {
             params:{},
             user: {
@@ -59,4 +59,9 @@ describe("Controller GET /like/:postId", () => {
         expect(res.json).toHaveBeenCalledWith({message:"error with postId", success:false})
         expect(service.likes).not.toHaveBeenCalled()
     })
+
+    it("should return 400 due to postId is undefined", () => {})
+
+    it("should return 400 due to postId is not valid", () => {})
+
 })

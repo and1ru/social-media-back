@@ -13,7 +13,8 @@ export class CreatePostController {
     }
 
     try {
-      await this.service.createPost(data.data.content, id, name);
+      const { content } = data.data
+      await this.service.createPost(content, id, name);
       return res.status(201).json({ message: "post created", success:true });
     } catch (error) {
       return next(error);

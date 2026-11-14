@@ -36,4 +36,12 @@ describe("Service POST /comment", () => {
         expect(findPost).toHaveBeenCalledWith(postId)
         expect(commentPostRepository).not.toHaveBeenCalled()
     })
+
+    it("should propagate an error if findPost went wrong", () => {
+
+    })
+
+    it("should propagate an error if commentPostRepository went wrong", () => {
+        
+    })
 })

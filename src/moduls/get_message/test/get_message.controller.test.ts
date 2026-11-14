@@ -25,7 +25,7 @@ describe("Controller GET /get-messages/:friendId", () => {
         next = vi.fn
     })
 
-    it("got messages", async () => {
+    it("should return 200", async () => {
         const req = {
             params: { friendId },
             user: { id: "mocked userId", name: "mocked userName"}
@@ -41,7 +41,7 @@ describe("Controller GET /get-messages/:friendId", () => {
         expect(res.json).toHaveBeenCalledWith({message:"got messages", success:false, result})
     })
 
-    it("friendId is required", async () => {
+    it("should call next function due to friendId is required", async () => {
         const req = {
             params: {},
             user: {}
@@ -53,6 +53,10 @@ describe("Controller GET /get-messages/:friendId", () => {
         expect(res.status).toHaveBeenCalledWith(400)
         expect(res.json).toHaveBeenCalledWith({message:"error with friendId", success:false})
     })
+
+    it("should call next function due to friendId is empty", () => {})
+    
+    it("should call next function due to friendId is not valid", () => {})
 
     it("service error", async () => {
         const req = {

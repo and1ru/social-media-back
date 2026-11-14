@@ -12,11 +12,13 @@ describe("Service GET /get-posts", () => {
         service = new GetPostsService()
     })
 
-    it("got posts", async () => {
+    it("should return posts", async () => {
         vi.mocked(getPosts).mockResolvedValue([{_id: new ObjectId()}])
 
         await service.getPost(10)
 
         expect(getPosts).toHaveBeenCalled()
     })
+
+    it("should throw 500 due to getPosts went wrong", () => {})
 })

@@ -18,7 +18,7 @@ describe("Service GET /like/:postId", () => {
         service = new GetLikesService()
     })
 
-    it("post is liked", async () => {
+    it("should return post is liked", async () => {
         vi.mocked(findPost).mockResolvedValue({ _id:postId})
         vi.mocked(countLikesPosts).mockResolvedValue(10)
         vi.mocked(findLikeRepository).mockResolvedValue({_id:postId, })
@@ -42,7 +42,7 @@ describe("Service GET /like/:postId", () => {
         expect(findLikeRepository).toHaveBeenCalledWith(userId, postId.toString())
     })
 
-    it("did not find post", async () => {
+    it("should throw 404 due to did not find post", async () => {
         vi.mocked(findPost).mockResolvedValue(null)
 
         await expect(service.likes(postId.toString(), userId)).rejects.toThrow("no post")
@@ -51,4 +51,11 @@ describe("Service GET /like/:postId", () => {
         expect(countLikesPosts).not.toHaveBeenCalled()
         expect(findLikeRepository).not.toHaveBeenCalled()
     })
+
+    it("should throw 500 due to findPost went wrong", () => {})
+
+    it("should return 500 due to findLikeRepository went wrong", () => {})
+
+    it("should return 500 due to countLikesPosts went wrong", () => {})
+
 })

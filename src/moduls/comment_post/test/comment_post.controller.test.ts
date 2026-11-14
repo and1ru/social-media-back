@@ -24,7 +24,7 @@ describe("Controller POST /comment", () => {
         controller = new CommentPostController(service)
     })
 
-    it("post commented", async () => {
+    it("should return 200", async () => {
         const req = {
             user: {
                 id: "mock id",
@@ -49,7 +49,7 @@ describe("Controller POST /comment", () => {
         expect(res.json).toHaveBeenCalledWith({ message: "post commented", success: true })
     })
 
-    it("invalid comment", async () => {
+    it("should call next function due to content is required", async () => {
         const req = {
             user: {
                 id: "mock id",
@@ -67,6 +67,20 @@ describe("Controller POST /comment", () => {
         expect(res.status).not.toHaveBeenCalledWith()
         expect(res.json).not.toHaveBeenCalledWith()
     })
+
+    it("should call next function due to content is undefined", () => {
+
+    })
+
+    it("should call next function due to post id is required", () => {
+
+    })
+
+    it("should call next function due to post id is undefined", () => {
+
+    })
+
+    it("should call next function due to post id is not valid")
 
     it("invalid postId", async () => {
         const req = {

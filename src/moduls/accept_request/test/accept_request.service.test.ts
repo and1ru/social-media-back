@@ -31,7 +31,7 @@ describe("Service PUT /accept-request", () => {
         vi.mocked(addFriends).mockResolvedValue(undefined)
     })
 
-    it("request accepted", async () => {
+    it("should accept the request accepted", async () => {
         vi.mocked(findRequestById).mockResolvedValue(
             mockRequest(senderId, userId)
         )

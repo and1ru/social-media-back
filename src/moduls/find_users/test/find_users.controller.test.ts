@@ -25,7 +25,7 @@ describe("Controller GET /find-users", () => {
         controller = new FindUsersController(service)
     })
 
-    it("found users", async () => {
+    it("should return 200", async () => {
         const req = {
             params: {
                 name: "mocked name"
@@ -46,7 +46,7 @@ describe("Controller GET /find-users", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("name is required", async () => {
+    it("should call next function due to name is required", async () => {
         const req = {
             params: {},
             user: {
@@ -61,7 +61,15 @@ describe("Controller GET /find-users", () => {
         expect(next).toHaveBeenCalled()
     })
 
-    it("service error", async () => {
+    it("should call next function due to name is undefined", () => {
+
+    })
+
+    it("should call next function due to name is not a string", () => {
+        
+    })
+
+    it("should call next function due to service error", async () => {
         const req = {
             params: {
                 name: "mocked name"

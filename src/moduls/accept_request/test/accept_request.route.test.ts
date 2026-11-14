@@ -33,6 +33,16 @@ describe("Route PUT /accept-request", () => {
         expect(response.body).toEqual({message:"request accepted", success:true})
     })
 
+    it("should throw 400 due to request id is not valid", async () => {
+        const response = await request(app)
+            .put("/accept-request")
+            .set("Cookie", generateTokenTest(userId.toString()))
+            .send({ id: "invalid request id" })
+
+        expect(response.status).toBe(400)
+        expect(response.body).toEqual({message:"request id is no valid", success:false})
+    })
+
     it("should throw 400 due to request id is required", async () => {
         const response = await request(app)
             .put("/accept-request")
@@ -42,7 +52,7 @@ describe("Route PUT /accept-request", () => {
         expect(response.body).toEqual({message:"error en los campos", success:false})
     })
 
-    it("should throw 400 due to request id is not valid", async () => {
+    it("should throw 400 due to request id is empty", async () => {
         const response = await request(app)
             .put("/accept-request")
             .set("Cookie", generateTokenTest(userId.toString()))

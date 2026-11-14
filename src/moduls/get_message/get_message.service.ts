@@ -9,10 +9,8 @@ export class GetMessagesService {
       throw new CustomError("no user", 404);
     }
 
-    const friends = user.friends;
-
     // verificar que el friendId este en el array de amigos
-    const verify = friends.some((friend) => friend.toString() === friendId);
+    const verify = user.friends.some((friend) => friend.toString() === friendId);
 
     // si no esta lanza un error de que no son amigos
     if (!verify) {
@@ -21,7 +19,6 @@ export class GetMessagesService {
 
     // si esta hacer un sort con los ids para encontrar el chat y sus mensajes
     const chat = [userId, friendId].sort().join("-");
-    const result = await getMessagesRepository(chat);
-    return result
+    return await getMessagesRepository(chat);
   };
 }

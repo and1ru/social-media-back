@@ -25,7 +25,7 @@ describe("Controller DELETE /post/:postId", () => {
         } as unknown as Response
     })
 
-    it("post deleted", async () => {
+    it("should return 200", async () => {
         const req = {
             params: {
                 postId: new ObjectId().toString()
@@ -43,7 +43,7 @@ describe("Controller DELETE /post/:postId", () => {
         expect(next).not.toHaveBeenCalled()
     })
 
-    it("postId is required", async () => {
+    it("should call next function due to postId is required", async () => {
         const req = {
             params:{},
             user: {
@@ -58,6 +58,10 @@ describe("Controller DELETE /post/:postId", () => {
         expect(res.json).toHaveBeenCalledWith({"message": "error with postId","success": false,})
         expect(next).not.toHaveBeenCalled()
     })
+
+    it("should call next function due to postId is undefined", () => {})
+
+    it("should call next function due to postId is not valid", () => {})
 
     it("service error", async () => {
         const req = {

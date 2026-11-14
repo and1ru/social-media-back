@@ -19,7 +19,7 @@ describe("Route POST /comment", () => {
         await myDb.collection("posts").deleteOne({_id: post.insertedId})
     })
 
-    it("post commented", async () => {
+    it("should return 201 and post commented", async () => {
         const response = await request(app)
             .post("/comment")
             .set("Cookie", generateTokenTest(userId))
@@ -27,6 +27,26 @@ describe("Route POST /comment", () => {
 
         expect(response.status).toBe(201)
         expect(response.body).toEqual({message:"post commented", success:true})
+    })
+
+    it("should return 400 due to content is required", () => {
+
+    })
+
+    it("should return 400 due to content is undefined", () => {
+
+    })
+
+    it("should return 400 due to post id is required", () => {
+
+    })
+
+    it("should return 400 due to post id is undefined", () => {
+
+    })
+
+    it("should return 400 due to post id is not valid", () => {
+
     })
 
     it("postId is required", async () => {

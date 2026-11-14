@@ -18,3 +18,5 @@ socketRoutes(io)
 httpServer.listen(envs.port, () => {
     console.log(`Servidor escuchando en el puerto ${envs.port}`)
 })
+
+// test de find users (service y route)

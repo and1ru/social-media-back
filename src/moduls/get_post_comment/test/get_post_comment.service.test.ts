@@ -17,7 +17,7 @@ describe("Service GET /comments/:postId", () => {
         service = new GetPostCommentsService()
     })
 
-    it("got post comments", async () => {
+    it("should return post's comments", async () => {
         vi.mocked(findPost).mockResolvedValue({ _id:postId, userId, content:"mocked content" })
         vi.mocked(getComments).mockResolvedValue([{_id: new ObjectId()}])
         vi.mocked(countComments).mockResolvedValue(10)
@@ -29,7 +29,7 @@ describe("Service GET /comments/:postId", () => {
         expect(countComments).toHaveBeenCalledWith(postId.toString())
     })
 
-    it("did not find post", async () => {
+    it("should throw 404 due to did not find post", async () => {
         vi.mocked(findPost).mockResolvedValue(null)
 
         await expect(service.getPostComments(postId.toString())).rejects.toThrow("no post")
@@ -38,4 +38,8 @@ describe("Service GET /comments/:postId", () => {
         expect(getComments).not.toHaveBeenCalled()
         expect(countComments).not.toHaveBeenCalled()
     })
+
+    it("should throw 500 due to findPost went wrong", () => {})
+    it("should throw 500 due to getComments went wrong", () => {})
+    it("should throw 500 due to countComments went wrong", () => {})
 })

@@ -6,7 +6,8 @@ export class GetPostsController{
     constructor( public service: GetPostsService){}
     getPost = async (req:Request,res:Response, next:NextFunction) => {
         const { countPost } = req.body
-        if(typeof countPost !== "number" || countPost <= 0 || countPost === undefined){
+
+        if(typeof countPost !== "number" || countPost <= 0  || !countPost){
             throw new CustomError("count post is not valid", 400)
         }
 

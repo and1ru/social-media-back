@@ -19,6 +19,5 @@ export class DeletePostService {
     if(!postDeleted){
       throw new CustomError("could not delete post", 409)
     }
-
   };
 }
