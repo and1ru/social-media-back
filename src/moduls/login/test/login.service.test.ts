@@ -54,4 +54,6 @@ describe("service POST /login", () => {
 
     it("should throw 500 due to findUserByEmail went wrong", () => {})
     it("should throw 500 due to compareHash went wrong", () => {})
+
+    
 })

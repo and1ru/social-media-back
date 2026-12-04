@@ -6,10 +6,12 @@ import { envs } from "../../helpers/envs.ts";
 export class LoginController {
   constructor(private service:LoginService){}
 
-  login = async (req: Request, res: Response, next: NextFunction) => {
+  login = async (req: Request, res: Response, next: NextFunction) => {    
     const data = loginSchema.safeParse(req.body);
     if (!data.success) return next(data.error)
 
+      console.log("controller")
+      console.log(data.data)
     try {
       const { email, password } = data.data
       const token = await this.service.login(email, password);

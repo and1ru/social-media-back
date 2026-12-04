@@ -5,14 +5,16 @@ import type { Response, Request, NextFunction } from "express";
 export class GetPostsController{
     constructor( public service: GetPostsService){}
     getPost = async (req:Request,res:Response, next:NextFunction) => {
-        const { countPost } = req.body
+        const { countPost } = req.query
 
-        if(typeof countPost !== "number" || countPost <= 0  || !countPost){
+        const count = Number(countPost)
+
+        if(typeof count !== "number" || count <= 0  || !count){
             throw new CustomError("count post is not valid", 400)
         }
 
         try {
-            const result = await this.service.getPost(countPost)
+            const result = await this.service.getPost(count)
             return res.status(200).json({message:"got posts", result, success:true})
         } catch (error) {
             return next(error)

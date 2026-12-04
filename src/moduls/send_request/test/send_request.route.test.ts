@@ -1,4 +1,5 @@
 import { describe, expect, vi, it } from "vitest";
+import { tokenTest } from "../../../helpers/tokenTest";
 
 describe("Route POST /send-request", () => {
     it("should return 200", () => {})
@@ -9,4 +10,6 @@ describe("Route POST /send-request", () => {
     it("should return 400 due to both are friends", () => {})
     it("should return 400 due to request already exist", () => {})
     it("should return 400 due to receiver already sent a request", () => {})
+
+    tokenTest("/send-request", "post")
 })

@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach, beforeEach } from 'vitest'
 import { app } from '../../../app'
 import { myDb } from '../../../helpers/pool'
 import { RegisterService } from '../../register/register.service'
+import { tokenTest } from '../../../helpers/tokenTest'
 
 describe("Route POST /login", () => {
     beforeEach(async () => {
@@ -71,4 +72,7 @@ describe("Route POST /login", () => {
         expect(response.status).toBe(429)
         expect(response.body).toEqual({ message: "too many request, try again later", success: false })
     })
+
+    tokenTest("/login", "post")
+    
 })

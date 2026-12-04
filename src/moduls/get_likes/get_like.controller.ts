@@ -13,8 +13,8 @@ export class GetLikesController {
     }
 
     try {
-      const { liked, likes } = await this.service.likes(postId, userId);
-      return res.status(200).json({ message: "got likes", liked, likes });
+      const result = await this.service.likes(postId, userId);
+      return res.status(200).json({ message: "got likes", result, success:true });
     } catch (error) {
       return next(error);
     }

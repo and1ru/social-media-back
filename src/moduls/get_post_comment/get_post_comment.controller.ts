@@ -21,8 +21,7 @@ export class GetPostCommentsController {
             }
             
             const result = await this.service.getPostComments(postId)
-            const { commentCount, comments } = result
-            return res.status(200).json({ message: "se obtubieron los comentarios", commentCount, comments, success: true })
+            return res.status(200).json({ message: "se obtubieron los comentarios", result, success: true })
         } catch (error) {
             return next(error)
         }

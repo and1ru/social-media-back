@@ -8,6 +8,8 @@ export class LoginService {
     // obtiene el usuario
     const user = await findUserByEmail(email);
     if (!user) {
+      console.log(email)
+      console.log("error")
       throw new CustomError("no user", 400);
     }
 
